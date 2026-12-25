@@ -1,9 +1,7 @@
-// Indicative USD ranges; all public price placements read from here.
+// Public consulting copy. Review turnaround and credit language live here
+// so the page, FAQ, and /llms.txt stay in sync.
 export const consulting = {
-	reviewPrice: "$250–$400",
 	reviewTurnaround: "usually delivered within 2–4 business days",
-	sprintPrice: "$750–$2,000+",
-	carePrice: "From $250/month",
 	reviewCredit:
 		"If we work together on implementation, I can credit the review fee toward the project.",
 };
@@ -13,19 +11,16 @@ export const consulting = {
 export const offers = [
 	{
 		name: "Lean Infrastructure Review",
-		price: `${consulting.reviewPrice}, ${consulting.reviewTurnaround}`,
 		summary:
 			"A practical assessment of whether a startup's infrastructure fits its stage: cost, complexity, deployments, environments, backups and restore readiness, monitoring, databases, secrets, and production access. Delivered as a short, prioritized report.",
 	},
 	{
 		name: "Infrastructure Fix Sprint",
-		price: `${consulting.sprintPrice}, depending on workload and scope`,
 		summary:
 			"A defined project for the useful work uncovered in the review, such as tested recovery, safer deployments, staging/production separation, monitoring, access and secrets fixes, or a migration that actually makes sense. Outcomes, scope, and price are agreed before work starts.",
 	},
 	{
 		name: "Fractional Infrastructure Care",
-		price: consulting.carePrice,
 		summary:
 			"Light-touch ongoing infrastructure help for small systems: health checks, backup checks, deployment issues, small changes, upgrades, cost reviews, observability, and documentation. No 24/7 coverage or enterprise SLA.",
 	},
@@ -36,9 +31,8 @@ export const offers = [
 // update both when one changes.
 export const faq = [
 	{
-		question:
-			"How much does an infrastructure review cost, and how long does it take?",
-		answer: `The Lean Infrastructure Review is ${consulting.reviewPrice} USD and is ${consulting.reviewTurnaround}. We agree the scope and fee before I start. ${consulting.reviewCredit}`,
+		question: "How is the review scoped, and how long does it take?",
+		answer: `We agree the scope and fee before I start. The Lean Infrastructure Review is ${consulting.reviewTurnaround}. ${consulting.reviewCredit}`,
 	},
 	{
 		question: "What do I get from the review?",
@@ -47,7 +41,8 @@ export const faq = [
 	},
 	{
 		question: "What happens after the review?",
-		answer: `You decide what, if anything, to implement. If you want me to do the work, an Infrastructure Fix Sprint (${consulting.sprintPrice} USD) is a defined project with the outcomes, scope, and price agreed before it starts.`,
+		answer:
+			"You decide what, if anything, to implement. If you want me to do the work, an Infrastructure Fix Sprint is a defined project with the outcomes, scope, and price agreed before it starts.",
 	},
 	{
 		question:

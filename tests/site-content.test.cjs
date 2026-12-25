@@ -66,3 +66,20 @@ test("static export drops the edge image route, ISR, and the page-view counter",
   assert.match(config, /output:\s*"export"/);
   assert.match(config, /unoptimized:\s*true/);
 });
+
+test("consulting copy does not list service prices", () => {
+  const files = [
+    "app/consulting/page.tsx",
+    "data/consulting.ts",
+    "app/llms.txt/route.ts",
+    "util/structured-data.ts",
+  ];
+  for (const file of files) {
+    const source = readFileSync(path.join(root, file), "utf8");
+    assert.doesNotMatch(source, /\$250/, `${file} still lists a consulting price`);
+    assert.doesNotMatch(source, /\$750/, `${file} still lists a consulting price`);
+    assert.doesNotMatch(source, /\$2,000/, `${file} still lists a consulting price`);
+    assert.doesNotMatch(source, /Indicative pricing/, `${file} still labels indicative pricing`);
+    assert.doesNotMatch(source, /reviewPrice|sprintPrice|carePrice/, `${file} still references a consulting price field`);
+  }
+});

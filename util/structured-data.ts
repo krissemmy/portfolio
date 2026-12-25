@@ -63,8 +63,7 @@ export function consultingGraph(name: string, description: string) {
       itemListElement: offers.map((offer) => ({
         "@type": "Offer",
         name: offer.name,
-        description: `${offer.summary} ${offer.price}.`,
-        priceCurrency: "USD",
+        description: offer.summary,
         url,
       })),
     },
