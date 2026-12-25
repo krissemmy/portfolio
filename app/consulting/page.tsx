@@ -182,8 +182,10 @@ export default function ConsultingPage() {
 							</Link>
 						</div>
 						<p className="mt-4 text-sm text-zinc-400">
-							{consulting.reviewPrice} · {consulting.reviewTurnaround}. Scope
-							agreed before starting.
+							{consulting.reviewTurnaround.replace(/^./, (letter) =>
+								letter.toUpperCase(),
+							)}
+							. Scope agreed before starting.
 						</p>
 						<p className="mt-7 text-sm text-zinc-400">
 							Migration and production work for{" "}
@@ -260,12 +262,9 @@ export default function ConsultingPage() {
 				</section>
 
 				<section className={styles.section} aria-labelledby="offers-title">
-					<div className="flex flex-wrap items-baseline justify-between gap-3 mb-8">
-						<h2 id="offers-title" className={styles.heading}>
-							Start with a review. Take it from there.
-						</h2>
-						<p className="text-sm text-zinc-400">Indicative pricing in USD</p>
-					</div>
+					<h2 id="offers-title" className={`${styles.heading} mb-8`}>
+						Start with a review. Take it from there.
+					</h2>
 					<div className="divide-y divide-zinc-800">
 						<article className={styles.offer}>
 							<div>
@@ -273,11 +272,10 @@ export default function ConsultingPage() {
 								<h3 className={styles.offerTitle}>
 									Lean Infrastructure Review
 								</h3>
-								<p className={styles.price}>
-									{consulting.reviewPrice}
-									<span className="text-sm text-zinc-400">
-										{" "}· {consulting.reviewTurnaround}
-									</span>
+								<p className="mt-3 text-sm text-zinc-400">
+									{consulting.reviewTurnaround.replace(/^./, (letter) =>
+										letter.toUpperCase(),
+									)}
 								</p>
 							</div>
 							<div className="space-y-4 text-sm leading-6 text-zinc-300">
@@ -306,7 +304,6 @@ export default function ConsultingPage() {
 							<div>
 								<p className={styles.eyebrow}>02 / Fix</p>
 								<h3 className={styles.offerTitle}>Infrastructure Fix Sprint</h3>
-								<p className={styles.price}>{consulting.sprintPrice}</p>
 							</div>
 							<div className="space-y-4 text-sm leading-6 text-zinc-300">
 								<p>
@@ -320,10 +317,6 @@ export default function ConsultingPage() {
 									starts. You get the changes, verification, and documentation
 									needed to operate them.
 								</p>
-								<p className="text-zinc-400">
-									The price depends on the workload and scope; larger projects
-									can exceed this range.
-								</p>
 							</div>
 						</article>
 						<article className={styles.offer}>
@@ -332,7 +325,6 @@ export default function ConsultingPage() {
 								<h3 className={styles.offerTitle}>
 									Fractional Infrastructure Care
 								</h3>
-								<p className={styles.price}>{consulting.carePrice}</p>
 							</div>
 							<div className="space-y-4 text-sm leading-6 text-zinc-300">
 								<p>
@@ -548,8 +540,7 @@ export default function ConsultingPage() {
 									I read what you’ve shared and follow up with any questions.
 								</li>
 								<li>
-									We agree the review scope and fee ({consulting.reviewPrice}{" "}
-									USD) before starting.
+									We agree the review scope and fee before starting.
 								</li>
 								<li>
 									You get a short report and decide what, if anything, to

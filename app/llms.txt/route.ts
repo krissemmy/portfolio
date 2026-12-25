@@ -35,9 +35,9 @@ ${hero.experience}
 
 ## Consulting offers
 
-Indicative pricing in USD. Details: ${profile.siteUrl}/consulting
+Details: ${profile.siteUrl}/consulting
 
-${offers.map((offer) => `- ${offer.name} (${offer.price}): ${offer.summary}`).join("\n")}
+${offers.map((offer) => `- ${offer.name}: ${offer.summary}`).join("\n")}
 
 ## Consulting questions
 

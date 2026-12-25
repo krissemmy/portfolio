@@ -11,6 +11,5 @@
 .offer { @apply grid gap-5 py-8 lg:grid-cols-[1fr_2fr] lg:gap-16; }
 .eyebrow { @apply text-xs tracking-widest uppercase text-zinc-400; }
 .offerTitle { @apply mt-3 text-xl text-zinc-100 font-display; }
-.price { @apply mt-3 text-lg text-zinc-300; }
 .primaryLink { @apply inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-zinc-900 bg-zinc-100 rounded-lg hover:bg-white; }
 .textLink { @apply text-sm text-zinc-200 underline decoration-zinc-600 underline-offset-4 hover:text-white; }

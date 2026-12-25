@@ -24,7 +24,7 @@ pnpm exec wrangler dev
 
 ## Consulting page
 
-Edit indicative USD prices and the review-credit copy in `data/consulting.ts`.
+Edit the review turnaround and review-credit copy in `data/consulting.ts`.
 The same file defines optional qualification choices used by both the form and
 server validation. Only name, work email, and company are required.
 
